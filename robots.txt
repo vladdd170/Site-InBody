@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Înlocuiește EXEMPLU.ro cu domeniul tău real după publicare
+Sitemap: https://www.EXEMPLU.ro/sitemap.xml

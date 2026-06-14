@@ -187,5 +187,50 @@
       sections.forEach(function (s) { observer.observe(s); });
     }
 
+    /* ---------- 7. Animație count-up pentru statisticile din hero ---------- */
+    var counters = document.querySelectorAll('.stat-num[data-count]');
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function formatCount(el, value) {
+      var sep = el.dataset.sep === 'true';
+      var suffix = el.dataset.suffix || '';
+      var n = Math.round(value);
+      var text = sep ? n.toLocaleString('ro-RO') : String(n); /* 7000 -> "7.000" */
+      return text + suffix;
+    }
+
+    function animateCount(el) {
+      var target = parseFloat(el.dataset.count);
+      var duration = parseInt(el.dataset.duration || '1500', 10);
+      var startTime = null;
+
+      function step(now) {
+        if (startTime === null) startTime = now;
+        var p = Math.min((now - startTime) / duration, 1);
+        var eased = 1 - Math.pow(1 - p, 3); /* ease-out cubic: rapid la început, lent la final */
+        el.textContent = formatCount(el, target * eased);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = formatCount(el, target);
+      }
+      requestAnimationFrame(step);
+    }
+
+    if (counters.length) {
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        counters.forEach(function (el) { el.textContent = formatCount(el, parseFloat(el.dataset.count)); });
+      } else {
+        counters.forEach(function (el) { el.textContent = formatCount(el, 0); }); /* pornește de la 0 */
+        var countObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCount(entry.target);
+              countObserver.unobserve(entry.target); /* o singură dată */
+            }
+          });
+        }, { threshold: 0.5 });
+        counters.forEach(function (el) { countObserver.observe(el); });
+      }
+    }
+
   });
 })();

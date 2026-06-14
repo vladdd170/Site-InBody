@@ -260,7 +260,7 @@ section { padding: 96px 0; }
   color: #fff;
   background:
     linear-gradient(135deg, rgba(0,26,58,0.92) 0%, rgba(0,43,91,0.88) 100%),
-    url('https://ro.inbody.com/wp-content/uploads/2025/03/Health-Corner-270S-Fitness.jpg');
+    url('../img/Health-Corner-270S-Fitness.webp');
   background-size: cover;
   background-position: center;
 }
@@ -1065,4 +1065,131 @@ section { padding: 96px 0; }
   .hero-buttons { flex-direction: column; }
   .hero-buttons .btn { width: 100%; }
   .other-models-grid { grid-template-columns: 1fr; }
+}
+
+/* =================================================================
+   16. PAGINA GHID INTERPRETARE (ghid-interpretare.html)
+   ================================================================= */
+.guide-wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+/* Hero ghid — bandă navy */
+.guide-hero {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: #fff;
+  padding: calc(var(--nav-height) + 50px) 0 60px;
+  text-align: center;
+}
+.guide-hero .badge-label { background: rgba(255,255,255,0.12); color: #fff; }
+.guide-hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 900; line-height: 1.15; margin-bottom: 14px; }
+.guide-hero .guide-subtitle { font-size: 1.15rem; opacity: 0.9; margin-bottom: 28px; }
+.guide-intro-text { font-size: 1rem; opacity: 0.92; line-height: 1.75; text-align: left; margin-bottom: 20px; }
+
+/* Avertisment educațional */
+.guide-disclaimer {
+  display: flex; gap: 12px; align-items: flex-start;
+  text-align: left;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 10px;
+  padding: 16px 18px;
+  font-size: 0.92rem;
+  opacity: 0.95;
+}
+.guide-disclaimer iconify-icon { font-size: 1.35rem; color: var(--color-accent); flex-shrink: 0; }
+
+/* Cuprins */
+.guide-toc {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 28px 30px;
+  margin: 30px auto 0;
+  position: relative;
+  z-index: 5;
+}
+
+/* Imaginea exemplu fișă de rezultate (Hero/Intro) */
+.guide-figure--sheet { margin: 40px 0 0; }
+.guide-figure--sheet img { border-radius: 8px; }
+.guide-toc h2 { font-size: 1.05rem; color: var(--color-primary); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.06em; }
+.guide-toc ol { list-style: none; counter-reset: toc; }
+.guide-toc li { counter-increment: toc; margin-bottom: 8px; }
+.guide-toc a {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--color-text); font-weight: 500;
+  padding: 9px 10px; border-radius: 8px; transition: var(--transition);
+}
+.guide-toc a::before {
+  content: counter(toc);
+  width: 28px; height: 28px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--color-primary); color: #fff;
+  border-radius: 50%; font-size: 0.82rem; font-weight: 700;
+}
+.guide-toc a:hover { background: var(--color-bg-light); color: var(--color-accent); }
+
+/* Secțiuni capitole */
+.guide-section { padding: 64px 0; }
+.guide-section.alt { background: var(--color-bg-light); }
+.guide-chapter-title {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 800; color: var(--color-primary);
+  margin-bottom: 24px; padding-bottom: 14px;
+  border-bottom: 3px solid var(--color-accent);
+}
+.guide-section h3 { font-size: 1.3rem; font-weight: 700; color: var(--color-primary); margin: 36px 0 14px; }
+.guide-section h4 { font-size: 1.08rem; font-weight: 700; color: var(--color-text); margin: 26px 0 12px; }
+.guide-section p { margin-bottom: 16px; color: var(--color-text); line-height: 1.78; }
+.guide-section ol { margin: 0 0 16px 0; padding-left: 22px; }
+.guide-section ol li { margin-bottom: 10px; }
+.guide-list-arrow { list-style: none; padding-left: 0; margin: 0 0 16px 0; }
+.guide-list-arrow li { position: relative; padding-left: 26px; margin-bottom: 9px; color: var(--color-text); }
+.guide-list-arrow li::before { content: '→'; position: absolute; left: 0; color: var(--color-accent); font-weight: 800; }
+
+/* Figuri / imagini (full-width în container) */
+.guide-figure { margin: 24px 0 28px; }
+.guide-figure img {
+  width: 100%; height: auto; display: block;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+  background: #fff;
+}
+.guide-figure figcaption {
+  margin-top: 10px; font-size: 0.85rem; color: var(--color-text-muted);
+  text-align: center; font-style: italic;
+}
+
+/* Box explicativ — fundal gri deschis, border navy stânga */
+.info-box {
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 22px 0;
+  box-shadow: var(--shadow-sm);
+}
+.guide-section.alt .info-box { background: #fff; } /* contrast pe secțiunile gri */
+.info-box .info-box__label {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--color-primary); margin-bottom: 8px;
+}
+.info-box .info-box__label iconify-icon { font-size: 1.05rem; }
+.info-box p { margin-bottom: 10px; }
+.info-box p:last-child { margin-bottom: 0; }
+.info-box.important { border-left-color: var(--color-accent); }
+.info-box.important .info-box__label { color: var(--color-accent); }
+.info-box.tip { border-left-color: #16A34A; }
+.info-box.tip .info-box__label { color: #16A34A; }
+
+/* Blocuri „forme corporale" */
+.shape-block { margin-bottom: 14px; }
+
+@media (max-width: 768px) {
+  .guide-section { padding: 48px 0; }
+  .guide-toc { margin-top: 22px; padding: 22px 20px; }
 }
